@@ -1,0 +1,1749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARK INDUSTRIES | STARK OS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#030811;
+ --panel:#081522;
+ --panel2:#0b1c2b;
+ --blue:#19caff;
+ --cyan:#7beaff;
+ --green:#40ffad;
+ --red:#ff405c;
+ --text:#d9f4ff;
+ --muted:#62849b;
+ --line:#17415a;
+ --glow:0 0 20px #00aaff22;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Rajdhani',sans-serif;
+ overflow-x:hidden;
+ transition:.4s;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ linear-gradient(#00aaff09 1px,transparent 1px),
+ linear-gradient(90deg,#00aaff09 1px,transparent 1px);
+ background-size:32px 32px;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+ background:repeating-linear-gradient(
+ transparent 0px,
+ transparent 3px,
+ #0000000c 4px
+ );
+}
+
+button,input,textarea,select{font:inherit}
+
+button{
+ background:#071d30;
+ border:1px solid var(--blue);
+ color:var(--cyan);
+ padding:11px 16px;
+ cursor:pointer;
+ transition:.2s;
+ margin:4px;
+ border-radius:3px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+button:hover{
+ background:#0877a4;
+ color:white;
+ box-shadow:0 0 18px #00aaff77;
+ transform:translateY(-2px);
+}
+
+button:active{transform:scale(.97)}
+
+input,textarea,select{
+ background:#020a12;
+ border:1px solid var(--line);
+ color:var(--cyan);
+ padding:11px;
+ outline:none;
+ border-radius:3px;
+ max-width:100%;
+}
+
+input:focus,textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 12px #00aaff33;
+}
+
+header{
+ min-height:90px;
+ padding:17px 25px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ background:#030b14ee;
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(15px);
+}
+
+.logo{
+ font-family:Orbitron;
+ font-weight:800;
+ font-size:clamp(17px,3vw,26px);
+ color:var(--blue);
+ letter-spacing:4px;
+ text-shadow:0 0 15px var(--blue);
+ cursor:pointer;
+}
+
+.logo small{
+ display:block;
+ font:10px Rajdhani;
+ letter-spacing:4px;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ font-size:14px;
+ flex-wrap:wrap;
+}
+
+.live{
+ color:var(--green);
+}
+
+.dot{
+ display:inline-block;
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 10px var(--green);
+ margin-right:6px;
+ animation:blink 1s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:.25}
+}
+
+nav{
+ display:flex;
+ gap:5px;
+ padding:10px 15px;
+ background:#040d17;
+ border-bottom:1px solid var(--line);
+ overflow-x:auto;
+ position:sticky;
+ top:89px;
+ z-index:19;
+}
+
+nav button{
+ white-space:nowrap;
+ border-color:transparent;
+ background:transparent;
+ font-size:12px;
+}
+
+nav button.active{
+ border-color:var(--blue);
+ background:#092b40;
+ box-shadow:0 0 15px #00aaff22;
+}
+
+main{
+ width:min(1450px,96%);
+ margin:auto;
+ padding:20px 0 60px;
+}
+
+.page{display:none}
+.page.active{display:block;animation:appear .35s}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.panel{
+ background:linear-gradient(145deg,#0a1c2b,#050e18);
+ border:1px solid var(--line);
+ padding:20px;
+ margin-bottom:18px;
+ border-radius:5px;
+ box-shadow:var(--glow);
+ position:relative;
+ overflow:hidden;
+}
+
+.panel:before{
+ content:"";
+ position:absolute;
+ left:0;top:0;
+ width:35px;height:2px;
+ background:var(--blue);
+ box-shadow:0 0 10px var(--blue);
+}
+
+h1,h2,h3{
+ font-family:Orbitron;
+ font-weight:600;
+}
+
+h1{font-size:clamp(25px,5vw,43px)}
+h2{font-size:17px;color:var(--blue);letter-spacing:2px}
+h3{font-size:13px;color:var(--cyan)}
+
+p{line-height:1.6}
+
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+.cyan{color:var(--cyan)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ gap:15px;
+}
+
+.span-12{grid-column:span 12}
+.span-8{grid-column:span 8}
+.span-6{grid-column:span 6}
+.span-4{grid-column:span 4}
+
+@media(max-width:850px){
+ .span-8,.span-6,.span-4{grid-column:span 12}
+}
+
+.hero{
+ text-align:center;
+ padding:30px 10px;
+}
+
+.hero h1{
+ letter-spacing:7px;
+ text-shadow:0 0 25px var(--blue);
+}
+
+#reactor{
+ width:175px;
+ height:175px;
+ margin:25px auto;
+ border-radius:50%;
+ border:9px double #55dfff;
+ display:grid;
+ place-items:center;
+ font-size:70px;
+ color:white;
+ box-shadow:
+ 0 0 25px #00bfff,
+ inset 0 0 30px #00bfff;
+ animation:reactor 2s infinite;
+ position:relative;
+}
+
+#reactor:after{
+ content:"";
+ position:absolute;
+ inset:-14px;
+ border:1px dashed #45cfff;
+ border-radius:50%;
+ animation:spin 12s linear infinite;
+}
+
+@keyframes reactor{
+ 50%{box-shadow:0 0 65px #00bfff,inset 0 0 40px #00bfff}
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#clock{
+ font-family:Orbitron;
+ font-size:24px;
+ color:var(--cyan);
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+
+.stat{
+ padding:15px;
+ background:#061321;
+ border:1px solid var(--line);
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ color:var(--cyan);
+ font:20px Orbitron;
+ margin:8px;
+}
+
+@media(max-width:600px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ header{position:relative}
+ nav{top:0}
+}
+
+.bar{
+ height:7px;
+ background:#10283a;
+ margin:10px 0;
+ overflow:hidden;
+ border-radius:5px;
+}
+
+.bar span{
+ display:block;
+ height:100%;
+ background:var(--blue);
+ box-shadow:0 0 10px var(--blue);
+ transition:width .5s;
+}
+
+.console{
+ background:#01060b;
+ border:1px solid #16415b;
+ padding:15px;
+ min-height:160px;
+ max-height:260px;
+ overflow-y:auto;
+ color:var(--green);
+ font-family:monospace;
+ font-size:12px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.console .warning{color:#ffb84d}
+.console .danger{color:#ff405c}
+
+.suit{
+ text-align:center;
+ font-size:90px;
+ filter:drop-shadow(0 0 15px #00baff);
+}
+
+.game{
+ background:#020b14;
+ border:1px dashed #176080;
+ min-height:210px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ overflow:hidden;
+ padding:15px;
+}
+
+.game-target{
+ position:absolute;
+ border-radius:50%;
+ width:45px;
+ height:45px;
+ background:radial-gradient(circle,#fff 5%,#00cfff 30%,#07517b 75%);
+ border:2px solid white;
+ box-shadow:0 0 25px #00bfff;
+ cursor:crosshair;
+}
+
+.big{
+ font-family:Orbitron;
+ font-size:30px;
+ color:var(--cyan);
+}
+
+.card-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+ gap:10px;
+}
+
+.memory-card{
+ height:80px;
+ font-size:26px;
+ background:#09233a;
+}
+
+.memory-card.done{background:#08734e}
+
+#spiderWeb{
+ font-size:65px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+#spiderWeb:hover{transform:scale(1.2) rotate(15deg)}
+
+.task{
+ padding:10px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+
+.task.done span{
+ text-decoration:line-through;
+ opacity:.4;
+}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ border-top:1px solid var(--line);
+ padding:30px;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.hidden{display:none!important}
+
+#toast{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ z-index:50;
+ background:#09283b;
+ border:1px solid var(--blue);
+ color:var(--cyan);
+ padding:15px 20px;
+ opacity:0;
+ transform:translateY(20px);
+ transition:.3s;
+ pointer-events:none;
+ max-width:85vw;
+}
+
+#toast.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.doom{
+ --blue:#a56bff;
+ --cyan:#d4a9ff;
+ --green:#e2c36d;
+ --line:#583d72;
+ --panel:#1b1024;
+ --bg:#09030e;
+}
+
+.doom .logo{color:#c28aff}
+.doom .panel{background:linear-gradient(145deg,#201129,#0d0714)}
+.doom nav button.active{background:#39204e}
+.doom #reactor{border-color:#b78aff;box-shadow:0 0 40px #a000ff}
+.doom .bar span{background:#a56bff}
+
+.doom-screen{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#05020a;
+ color:#c7a2ff;
+ display:none;
+ place-items:center;
+ text-align:center;
+ padding:20px;
+}
+
+.doom-screen.show{display:grid}
+
+.doom-screen h1{
+ font-size:clamp(35px,8vw,85px);
+ text-shadow:0 0 30px purple;
+}
+
+@keyframes shake{
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-5px)}
+ 75%{transform:translateX(5px)}
+}
+
+.shake{animation:shake .2s 3}
+
+#focusDisplay{
+ font:35px Orbitron;
+ color:var(--green);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo" id="logo">
+  STARK INDUSTRIES
+  <small>ADVANCED TECHNOLOGY // GLOBAL DEFENSE</small>
+ </div>
+ <div class="header-right">
+  <span class="live"><i class="dot"></i> SYSTEM ONLINE</span>
+  <span id="clock">00:00:00</span>
+  <span id="date"></span>
+ </div>
+</header>
+
+<nav>
+ <button class="active" onclick="page('home',this)">◈ COMMAND</button>
+ <button onclick="page('ironman',this)">◈ IRON MAN</button>
+ <button onclick="page('spider',this)">🕷 SPIDER-MAN</button>
+ <button onclick="page('games',this)">◈ TRAINING</button>
+ <button onclick="page('lab',this)">◈ STARK LAB</button>
+ <button onclick="page('network',this)">◈ AVENGERS</button>
+ <button onclick="page('settings',this)">◈ SETTINGS</button>
+</nav>
+
+<main>
+
+<!-- COMMAND CENTER -->
+
+<section id="home" class="page active">
+
+ <div class="panel hero">
+  <p class="muted">STARK INDUSTRIES // PERSONAL DEFENSE NETWORK</p>
+  <h1>J.A.R.V.I.S.</h1>
+  <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+  <div id="reactor">⚡</div>
+
+  <h3 id="systemStatus" class="green">ALL SYSTEMS OPERATIONAL</h3>
+
+  <button onclick="boot()">INITIALIZE JARVIS</button>
+  <button onclick="speak('Good evening sir. Welcome back to Stark Industries.')">VOICE ACTIVATION</button>
+  <button onclick="stopVoice()">MUTE</button>
+  <button onclick="diagnostics()">RUN DIAGNOSTICS</button>
+
+  <p class="muted small">MARK 85 // STARK OS VERSION 8.5.1</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">REACTOR<strong id="reactorPower">100%</strong></div>
+  <div class="stat">ARMOR<strong id="armorStatus">STANDBY</strong></div>
+  <div class="stat">NETWORK<strong class="green">ONLINE</strong></div>
+  <div class="stat">THREATS<strong id="threats">0</strong></div>
+ </div>
+
+ <div class="grid" style="margin-top:18px">
+
+  <div class="panel span-8">
+   <h2>◈ JARVIS SYSTEM TERMINAL</h2>
+   <div class="console" id="terminal">
+    > STARK OS INITIALIZED<br>
+    > SECURITY PROTOCOLS ACTIVE<br>
+    > WAITING FOR AUTHORIZED COMMAND...
+   </div>
+   <div style="display:flex;gap:6px;margin-top:12px">
+    <input id="commandInput" style="flex:1;min-width:0" placeholder="Enter command...">
+    <button onclick="command()">EXECUTE</button>
+   </div>
+   <p class="muted small">Try: help, scan, suit, spider, status, date, clear, doom</p>
+  </div>
+
+  <div class="panel span-4">
+   <h2>◈ SYSTEM TELEMETRY</h2>
+   CPU LOAD <span id="cpuText">24%</span>
+   <div class="bar"><span id="cpuBar" style="width:24%"></span></div>
+   REACTOR OUTPUT
+   <div class="bar"><span style="width:95%"></span></div>
+   NETWORK
+   <div class="bar"><span style="width:100%"></span></div>
+   SECURITY
+   <div class="bar"><span style="width:100%"></span></div>
+   <p class="muted small">Simulated interface telemetry.</p>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ QUICK ACCESS</h2>
+   <button onclick="page('ironman')">IRON MAN ARMORY</button>
+   <button onclick="page('spider')">SPIDER-MAN HQ</button>
+   <button onclick="page('games')">TRAINING CENTER</button>
+   <button onclick="page('lab')">STARK LAB</button>
+   <button onclick="page('network')">AVENGERS NETWORK</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ JARVIS INTELLIGENCE</h2>
+   <p id="jarvisThought">Good evening, sir. Everything appears to be running smoothly.</p>
+   <button onclick="newThought()">GENERATE REPORT</button>
+   <button onclick="speak(document.getElementById('jarvisThought').innerText)">READ REPORT</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- IRON MAN -->
+
+<section id="ironman" class="page">
+ <div class="panel hero">
+  <h1>IRON MAN ARMORY</h1>
+  <p class="muted">ADVANCED ARMOR DEPLOYMENT SYSTEM</p>
+  <div class="suit">🦾</div>
+  <h2 id="suitName">MARK 85 // NANOTECH</h2>
+  <p id="suitDescription">Advanced nanotechnology armor.</p>
+  <button onclick="suitUp()">DEPLOY ARMOR</button>
+  <button onclick="removeSuit()">REMOVE ARMOR</button>
+  <button onclick="blast()">REPULSOR BLAST</button>
+ </div>
+
+ <div class="grid">
+  <div class="panel span-6">
+   <h2>◈ ARMOR SELECTION</h2>
+   <select id="suitSelect" onchange="changeSuit()">
+    <option value="MARK 85">MARK 85 — NANOTECH</option>
+    <option value="MARK 50">MARK 50 — INFINITY WAR</option>
+    <option value="MARK 42">MARK 42 — AUTONOMOUS</option>
+    <option value="MARK 3">MARK 3 — CLASSIC</option>
+    <option value="WAR MACHINE">WAR MACHINE</option>
+   </select>
+   <p class="muted small">Select a configuration for your armor.</p>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ REACTOR OUTPUT</h2>
+   <p>Power level: <strong id="powerLabel">100%</strong></p>
+   <input type="range" min="0" max="100" value="100" id="powerSlider" oninput="powerChange()">
+   <button onclick="recharge()">RECHARGE REACTOR</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ WEAPON SYSTEMS</h2>
+   <button onclick="weapon('Left hand repulsor')">LEFT REPULSOR</button>
+   <button onclick="weapon('Right hand repulsor')">RIGHT REPULSOR</button>
+   <button onclick="weapon('Unibeam')">UNIBEAM</button>
+   <button onclick="weapon('Micro missiles')">MICRO MISSILES</button>
+   <button onclick="weapon('Flight stabilizers')">FLIGHT STABILIZERS</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ DIAGNOSTICS</h2>
+   <p id="armorReport">Armor systems awaiting deployment.</p>
+   <button onclick="armorScan()">SCAN ARMOR</button>
+   <button onclick="speak('Armor integrity is within operational parameters.')">VOICE REPORT</button>
+  </div>
+ </div>
+</section>
+
+<!-- SPIDER MAN -->
+
+<section id="spider" class="page">
+ <div class="panel hero">
+  <h1 style="color:#ff405c">SPIDER-MAN HQ</h1>
+  <p>FRIENDLY NEIGHBORHOOD DEFENSE NETWORK</p>
+  <div style="font-size:105px;filter:drop-shadow(0 0 20px red)">🕷️</div>
+  <h2 style="color:#ff506b">PETER PARKER</h2>
+  <p class="muted">NEW YORK CITY // WEB-SLINGER ONLINE</p>
+  <button onclick="speak('Hey Mr Stark! Peter Parker reporting for duty.')">PETER PARKER VOICE</button>
+  <button onclick="patrol()">START CITY PATROL</button>
+ </div>
+
+ <div class="grid">
+  <div class="panel span-6">
+   <h2 style="color:#ff506b">◈ WEB SHOOTER MK II</h2>
+   <div class="game">
+    <div id="spiderWeb" onclick="shootWeb()">🕸️</div>
+    <p id="webStatus">READY TO SHOOT</p>
+    <strong>WEBS FIRED: <span id="webCount">0</span></strong>
+   </div>
+   <button onclick="shootWeb()">THWIP!</button>
+   <button onclick="webBurst()">WEB BURST</button>
+   <button onclick="reloadWeb()">RELOAD CARTRIDGES</button>
+   <p>Web cartridges: <span id="webAmmo">20</span></p>
+  </div>
+
+  <div class="panel span-6">
+   <h2 style="color:#ff506b">◈ SPIDER SENSE</h2>
+   <div class="game" id="spiderSense">
+    <div class="big" id="senseText">SENSE STANDBY</div>
+    <p>Detect incoming threats.</p>
+   </div>
+   <button onclick="spiderSense()">ACTIVATE SENSE</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2 style="color:#ff506b">◈ CITY PATROL</h2>
+   <p id="patrolReport">New York City patrol awaiting deployment.</p>
+   <button onclick="patrol()">SCAN NEW YORK</button>
+   <button onclick="speak('Queens is looking peaceful today. Over and out.')">CALL PETER</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2 style="color:#ff506b">◈ SPIDER SUIT DATABASE</h2>
+   <select id="spiderSuit">
+    <option>CLASSIC RED AND BLUE</option>
+    <option>IRON SPIDER</option>
+    <option>BLACK SUIT</option>
+    <option>STEALTH SUIT</option>
+    <option>INTEGRATED SUIT</option>
+   </select>
+   <button onclick="selectSpiderSuit()">EQUIP SUIT</button>
+   <p id="spiderSuitReport">Classic suit equipped.</p>
+  </div>
+ </div>
+</section>
+
+<!-- GAMES -->
+
+<section id="games" class="page">
+ <div class="panel">
+  <h1>STARK TRAINING CENTER</h1>
+  <p class="muted">SIMULATION AND COMBAT TRAINING DIVISION</p>
+  <div class="stats">
+   <div class="stat">TOTAL SCORE<strong id="totalScore">0</strong></div>
+   <div class="stat">GAMES PLAYED<strong id="gamesPlayed">0</strong></div>
+   <div class="stat">BEST SCORE<strong id="bestScore">0</strong></div>
+   <div class="stat">RANK<strong id="rank">ROOKIE</strong></div>
+  </div>
+ </div>
+
+ <div class="grid">
+
+  <!-- GAME 1 -->
+  <div class="panel span-6">
+   <h2>01 // REPULSOR TRAINING</h2>
+   <p>Hit as many targets as possible in 20 seconds.</p>
+   <p>Score: <b id="targetScore">0</b> | Time: <b id="targetTime">20</b></p>
+   <div class="game" id="targetArena">
+    <button onclick="startTarget()">START SIMULATION</button>
+    <div class="game-target hidden" id="target" onclick="hitTarget()"></div>
+   </div>
+  </div>
+
+  <!-- GAME 2 -->
+  <div class="panel span-6">
+   <h2>02 // SPIDER SENSE TEST</h2>
+   <p>React the instant the display turns green.</p>
+   <div class="game" id="reactionArea">
+    <div class="big" id="reactionText">READY?</div>
+    <button onclick="startReaction()">START</button>
+   </div>
+   <p id="reactionResult">Best reaction: --</p>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="panel span-6">
+   <h2>03 // STARK MEMORY MATRIX</h2>
+   <p>Remember the sequence and repeat it.</p>
+   <div class="game">
+    <div class="big" id="memorySequence">----</div>
+    <input id="memoryInput" placeholder="Enter sequence">
+    <button onclick="memoryGame()">GENERATE</button>
+    <button onclick="checkMemory()">SUBMIT</button>
+    <p id="memoryResult"></p>
+   </div>
+  </div>
+
+  <!-- GAME 4 -->
+  <div class="panel span-6">
+   <h2>04 // SYSTEM HACKER</h2>
+   <p>Crack the four-digit security code.</p>
+   <div class="game">
+    <div class="big" id="hackDisplay">????</div>
+    <input id="hackInput" maxlength="4" placeholder="4 digit code">
+    <button onclick="newHack()">NEW CODE</button>
+    <button onclick="checkHack()">CRACK SYSTEM</button>
+    <p id="hackResult"></p>
+   </div>
+  </div>
+
+  <!-- GAME 5 -->
+  <div class="panel span-6">
+   <h2>05 // WEB SWING TIMING</h2>
+   <p>Release your web at the right moment!</p>
+   <div class="game">
+    <div class="big" id="swingDisplay">0%</div>
+    <div class="bar" style="width:90%">
+     <span id="swingBar" style="width:0%"></span>
+    </div>
+    <button onclick="startSwing()">START SWING</button>
+    <button onclick="stopSwing()">RELEASE WEB</button>
+    <p id="swingResult"></p>
+   </div>
+  </div>
+
+  <!-- GAME 6 -->
+  <div class="panel span-6">
+   <h2>06 // AVENGERS KNOWLEDGE</h2>
+   <p id="quizQuestion">Ready for your first question?</p>
+   <div id="quizAnswers"></div>
+   <p id="quizResult"></p>
+   <button onclick="nextQuiz()">NEXT QUESTION</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- STARK LAB -->
+
+<section id="lab" class="page">
+ <div class="panel">
+  <h1>STARK RESEARCH LAB</h1>
+  <p>PERSONAL PRODUCTIVITY AND ENGINEERING DIVISION</p>
+ </div>
+
+ <div class="grid">
+  <div class="panel span-6">
+   <h2>◈ PERSONAL NOTES</h2>
+   <textarea id="notes" rows="8" style="width:100%" placeholder="Write your ideas here..."></textarea>
+   <button onclick="saveNotes()">SAVE NOTES</button>
+   <button onclick="clearNotes()">CLEAR NOTES</button>
+   <p id="noteStatus" class="green"></p>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ TASK MANAGER</h2>
+   <input id="taskInput" placeholder="New task..." style="width:70%">
+   <button onclick="addTask()">ADD</button>
+   <div id="taskList"></div>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ FOCUS TIMER</h2>
+   <div id="focusDisplay">25:00</div>
+   <p class="muted">Pomodoro productivity mode</p>
+   <button onclick="startFocus()">START</button>
+   <button onclick="pauseFocus()">PAUSE</button>
+   <button onclick="resetFocus()">RESET</button>
+  </div>
+
+  <div class="panel span-6">
+   <h2>◈ STARK CALCULATOR</h2>
+   <input id="calcInput" style="width:100%" placeholder="Example: (25+10)*4">
+   <button onclick="calculate()">CALCULATE</button>
+   <h2 id="calcResult">RESULT: --</h2>
+   <p class="muted small">Basic arithmetic only.</p>
+  </div>
+
+  <div class="panel span-12">
+   <h2>◈ UNIT CONVERTER</h2>
+   <div class="grid">
+    <div class="span-4">
+     <input id="unitInput" type="number" placeholder="Enter value">
+    </div>
+    <div class="span-4">
+     <select id="unitType">
+      <option value="km">Kilometers → Miles</option>
+      <option value="mi">Miles → Kilometers</option>
+      <option value="kg">Kilograms → Pounds</option>
+      <option value="lb">Pounds → Kilograms</option>
+      <option value="c">Celsius → Fahrenheit</option>
+      <option value="f">Fahrenheit → Celsius</option>
+     </select>
+    </div>
+    <div class="span-4">
+     <button onclick="convertUnit()">CONVERT</button>
+    </div>
+   </div>
+   <h2 id="unitResult">RESULT: --</h2>
+  </div>
+ </div>
+</section>
+
+<!-- AVENGERS -->
+
+<section id="network" class="page">
+ <div class="panel hero">
+  <h1>AVENGERS NETWORK</h1>
+  <p>GLOBAL HERO MONITORING SYSTEM</p>
+  <div style="font-size:70px">🛡️</div>
+ </div>
+
+ <div class="grid">
+  <div class="panel span-4">
+   <h2>IRON MAN</h2>
+   <div class="suit">🦾</div>
+   <p class="green">AVAILABLE</p>
+   <button onclick="heroCall('Iron Man')">CONTACT</button>
+  </div>
+
+  <div class="panel span-4">
+   <h2>SPIDER-MAN</h2>
+   <div class="suit">🕷️</div>
+   <p class="green">PATROLLING</p>
+   <button onclick="heroCall('Spider-Man')">CONTACT</button>
+  </div>
+
+  <div class="panel span-4">
+   <h2>CAPTAIN AMERICA</h2>
+   <div class="suit">🛡️</div>
+   <p class="green">AVAILABLE</p>
+   <button onclick="heroCall('Captain America')">CONTACT</button>
+  </div>
+
+  <div class="panel span-4">
+   <h2>THOR</h2>
+   <div class="suit">⚡</div>
+   <p class="green">AVAILABLE</p>
+   <button onclick="heroCall('Thor')">CONTACT</button>
+  </div>
+
+  <div class="panel span-4">
+   <h2>HULK</h2>
+   <div class="suit">💚</div>
+   <p class="green">AVAILABLE</p>
+   <button onclick="heroCall('Hulk')">CONTACT</button>
+  </div>
+
+  <div class="panel span-4">
+   <h2>DOCTOR STRANGE</h2>
+   <div class="suit">🔮</div>
+   <p class="green">AVAILABLE</p>
+   <button onclick="heroCall('Doctor Strange')">CONTACT</button>
+  </div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+ <div class="panel">
+  <h1>SYSTEM CONFIGURATION</h1>
+  <h2>◈ DISPLAY</h2>
+  <button onclick="setTheme('blue')">STARK BLUE</button>
+  <button onclick="setTheme('red')">IRON MAN RED</button>
+  <button onclick="setTheme('green')">GAMMA GREEN</button>
+  <button onclick="setTheme('doom')">DOOM PURPLE</button>
+
+  <h2>◈ AUDIO</h2>
+  <button onclick="speak('Audio system online.')">TEST AUDIO</button>
+  <button onclick="stopVoice()">STOP AUDIO</button>
+
+  <h2>◈ SYSTEM DATA</h2>
+  <button onclick="diagnostics()">FULL DIAGNOSTICS</button>
+  <button onclick="resetScores()">RESET SCORES</button>
+  <button onclick="clearConsole()">CLEAR TERMINAL</button>
+ </div>
+</section>
+
+</main>
+
+<!-- SECRET DOOM SCREEN -->
+
+<div class="doom-screen" id="doomScreen">
+ <div>
+  <p>UNAUTHORIZED ACCESS DETECTED</p>
+  <h1>LATVERIA</h1>
+  <div style="font-size:100px">☠️</div>
+  <h2 style="color:#cba2ff">DOCTOR DOOM PROTOCOL</h2>
+  <p>YOU HAVE AWAKENED THE DOOM SYSTEM.</p>
+  <p id="doomMessage">ALL SYSTEMS ARE NOW UNDER DOOM'S CONTROL.</p>
+  <button onclick="doomChallenge()">INITIATE DOOM CHALLENGE</button>
+  <button onclick="closeDoom()">RETURN TO STARK OS</button>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+ STARK INDUSTRIES © 2026<br><br>
+ ADVANCED SYSTEMS DIVISION // MARK 85<br>
+ <span class="cyan">IF YOU'RE NOTHING WITHOUT THE SUIT, THEN YOU SHOULDN'T HAVE IT.</span>
+</footer>
+
+<script>
+
+// ==========================================
+// STARK OS CORE
+// ==========================================
+
+const $ = id => document.getElementById(id);
+const terminal = $('terminal');
+
+function log(message,type=''){
+ const line=document.createElement('div');
+ line.textContent='> '+message;
+ if(type)line.className=type;
+ terminal.appendChild(line);
+ terminal.scrollTop=terminal.scrollHeight;
+}
+
+function notify(message){
+ const t=$('toast');
+ t.textContent=message;
+ t.classList.add('show');
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function page(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+
+function speak(text){
+ if(!('speechSynthesis' in window)){
+  log('Voice unavailable.');
+  return;
+ }
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.rate=.91;
+ voice.pitch=.82;
+ voice.volume=1;
+ const voices=speechSynthesis.getVoices();
+ const preferred=voices.find(v=>/Daniel|Google UK English Male|Alex/i.test(v.name));
+ if(preferred)voice.voice=preferred;
+ speechSynthesis.speak(voice);
+ log('JARVIS: '+text);
+}
+
+function stopVoice(){
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ log('VOICE MUTED');
+}
+
+function boot(){
+ log('INITIALIZING J.A.R.V.I.S.');
+ log('CHECKING SECURITY...');
+ log('ARC REACTOR ONLINE.');
+ log('ARMOR DATABASE CONNECTED.');
+ log('AVENGERS NETWORK CONNECTED.');
+ $('systemStatus').textContent='J.A.R.V.I.S. FULLY OPERATIONAL';
+ speak('Welcome back, sir. JARVIS is fully operational.');
+ notify('SYSTEM INITIALIZED');
+}
+
+function diagnostics(){
+ log('RUNNING FULL SYSTEM DIAGNOSTICS...');
+ setTimeout(()=>log('PROCESSOR: NORMAL'),300);
+ setTimeout(()=>log('REACTOR: OPTIMAL'),600);
+ setTimeout(()=>log('SECURITY: ACTIVE'),900);
+ setTimeout(()=>log('ALL DIAGNOSTICS PASSED.'),1200);
+ notify('DIAGNOSTICS COMPLETE');
+}
+
+function command(){
+ const input=$('commandInput');
+ const value=input.value.trim().toLowerCase();
+ if(!value)return;
+ log('COMMAND: '+value);
+ input.value='';
+ const commands={
+  help:()=>log('AVAILABLE: help, scan, suit, spider, status, date, clear, doom'),
+  scan:()=>diagnostics(),
+  suit:()=>suitUp(),
+  spider:()=>page('spider'),
+  status:()=>log('SYSTEM ONLINE // REACTOR '+$('powerLabel').textContent),
+  date:()=>log(new Date().toString()),
+  clear:()=>clearConsole(),
+  doom:()=>activateDoom(),
+  games:()=>page('games'),
+  lab:()=>page('lab'),
+  avengers:()=>page('network')
+ };
+ if(commands[value])commands[value]();
+ else{
+  log('UNKNOWN COMMAND: '+value,'warning');
+  speak('I am afraid I did not understand that command, sir.');
+ }
+}
+
+$('commandInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')command();
+});
+
+function clearConsole(){
+ terminal.innerHTML='';
+ log('TERMINAL CLEARED.');
+}
+
+function newThought(){
+ const thoughts=[
+  'Sir, I recommend checking the armor before deployment.',
+  'Peter Parker has sent another message. It appears urgent.',
+  'The reactor is operating within normal parameters.',
+  'There are currently no simulated threats detected.',
+  'Sir, I believe you should take a break from engineering.',
+  'I have prepared your systems for the next mission.',
+  'The Avengers network is ready for communication.'
+ ];
+ $('jarvisThought').textContent=thoughts[Math.floor(Math.random()*thoughts.length)];
+}
+
+// CLOCK
+
+function updateClock(){
+ const now=new Date();
+ $('clock').textContent=now.toLocaleTimeString();
+ $('date').textContent=now.toLocaleDateString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// ==========================================
+// IRON MAN SYSTEMS
+// ==========================================
+
+let armor=false;
+let reactor=100;
+
+function suitUp(){
+ armor=true;
+ $('armorStatus').textContent='ACTIVE';
+ $('armorReport').textContent='Armor deployed. All systems operational.';
+ $('systemStatus').textContent='MARK 85 ARMOR ACTIVE';
+ $('reactor').animate([
+  {transform:'scale(1)'},
+  {transform:'scale(1.4)'},
+  {transform:'scale(1)'}
+ ],{duration:700});
+ log('MARK 85 ARMOR DEPLOYED');
+ speak('Armor deployment complete. Welcome to Mark eighty five.');
+ notify('ARMOR DEPLOYED');
+}
+
+function removeSuit(){
+ armor=false;
+ $('armorStatus').textContent='STANDBY';
+ $('systemStatus').textContent='SYSTEM ONLINE';
+ log('ARMOR RETURNED TO STANDBY');
+ speak('Armor safely deactivated, sir.');
+}
+
+function blast(){
+ if(reactor<5){
+  notify('INSUFFICIENT REACTOR POWER');
+  return;
+ }
+ reactor-=5;
+ $('powerSlider').value=reactor;
+ powerChange();
+ $('reactor').animate([
+  {filter:'brightness(1)',transform:'scale(1)'},
+  {filter:'brightness(4)',transform:'scale(1.8)'},
+  {filter:'brightness(1)',transform:'scale(1)'}
+ ],{duration:500});
+ log('REPULSOR BLAST FIRED');
+ speak('Repulsors charged. Fire!');
+}
+
+function weapon(name){
+ if(!armor){
+  notify('DEPLOY ARMOR FIRST');
+  return;
+ }
+ log(name.toUpperCase()+' ACTIVATED');
+ speak(name+' online.');
+}
+
+function powerChange(){
+ reactor=Number($('powerSlider').value);
+ $('powerLabel').textContent=reactor+'%';
+ $('reactorPower').textContent=reactor+'%';
+ if(reactor<20)$('reactorPower').className='red';
+ else $('reactorPower').className='';
+}
+
+function recharge(){
+ reactor=100;
+ $('powerSlider').value=100;
+ powerChange();
+ notify('REACTOR RECHARGED');
+ speak('Arc reactor fully charged.');
+}
+
+function changeSuit(){
+ const name=$('suitSelect').value;
+ $('suitName').textContent=name;
+ $('suitDescription').textContent='Configuration loaded: '+name+'.';
+ log('ARMOR CONFIGURATION: '+name);
+}
+
+function armorScan(){
+ $('armorReport').textContent=
+ 'Integrity: 100% | Power: '+reactor+
+ '% | Flight: READY | Weapons: '+(armor?'ACTIVE':'STANDBY');
+ log('ARMOR SCAN COMPLETE');
+}
+
+// ==========================================
+// SPIDER-MAN SYSTEMS
+// ==========================================
+
+let webs=0;
+let ammo=20;
+
+function shootWeb(){
+ if(ammo<=0){
+  notify('WEB CARTRIDGES EMPTY');
+  return;
+ }
+ ammo--;
+ webs++;
+ $('webCount').textContent=webs;
+ $('webAmmo').textContent=ammo;
+ $('webStatus').textContent='THWIP! WEB SHOT #'+webs;
+ $('spiderWeb').animate([
+  {transform:'scale(1) rotate(0)'},
+  {transform:'scale(1.8) rotate(360deg)'},
+  {transform:'scale(1) rotate(0)'}
+ ],{duration:400});
+ if(webs%5===0)speak('Nice shot, Spider-Man!');
+}
+
+function webBurst(){
+ if(ammo<5){
+  notify('NOT ENOUGH WEB CARTRIDGES');
+  return;
+ }
+ for(let i=0;i<5;i++)shootWeb();
+ speak('Web burst deployed!');
+}
+
+function reloadWeb(){
+ ammo=20;
+ $('webAmmo').textContent=ammo;
+ notify('WEB CARTRIDGES RELOADED');
+}
+
+function spiderSense(){
+ $('senseText').textContent='⚠ THREAT DETECTED';
+ $('spiderSense').classList.add('shake');
+ setTimeout(()=>{
+  $('spiderSense').classList.remove('shake');
+  $('senseText').textContent='ALL CLEAR';
+ },1500);
+ speak('My spider sense is tingling!');
+}
+
+function patrol(){
+ const locations=[
+  'QUEENS: ALL CLEAR',
+  'MANHATTAN: MINOR ACTIVITY',
+  'BROOKLYN: ALL CLEAR',
+  'TIMES SQUARE: TRAFFIC NORMAL',
+  'STARK TOWER: SECURE'
+ ];
+ const result=locations[Math.floor(Math.random()*locations.length)];
+ $('patrolReport').textContent=result;
+ log('SPIDER-MAN PATROL: '+result);
+ speak('Peter Parker reporting. '+result);
+}
+
+function selectSpiderSuit(){
+ const suit=$('spiderSuit').value;
+ $('spiderSuitReport').textContent=suit+' EQUIPPED.';
+ speak('Suit configuration changed. '+suit);
+}
+
+// ==========================================
+// GAME STATISTICS
+// ==========================================
+
+let total=Number(localStorage.getItem('starkTotal')||0);
+let played=Number(localStorage.getItem('starkPlayed')||0);
+let best=Number(localStorage.getItem('starkBest')||0);
+
+function updateStats(points){
+ total+=points;
+ played++;
+ best=Math.max(best,points);
+ localStorage.setItem('starkTotal',total);
+ localStorage.setItem('starkPlayed',played);
+ localStorage.setItem('starkBest',best);
+ $('totalScore').textContent=total;
+ $('gamesPlayed').textContent=played;
+ $('bestScore').textContent=best;
+ $('rank').textContent=total>500?'AVENGER':total>200?'HERO':total>50?'AGENT':'ROOKIE';
+}
+
+function loadStats(){
+ $('totalScore').textContent=total;
+ $('gamesPlayed').textContent=played;
+ $('bestScore').textContent=best;
+ $('rank').textContent=total>500?'AVENGER':total>200?'HERO':total>50?'AGENT':'ROOKIE';
+}
+loadStats();
+
+// GAME 1: TARGET TRAINING
+
+let targetScore=0,targetTime=20,targetActive=false,targetInterval;
+
+function moveTarget(){
+ const t=$('target');
+ const a=$('targetArena');
+ t.style.left=Math.random()*(a.clientWidth-50)+'px';
+ t.style.top=Math.random()*(a.clientHeight-50)+'px';
+}
+
+function startTarget(){
+ clearInterval(targetInterval);
+ targetScore=0;
+ targetTime=20;
+ targetActive=true;
+ $('targetScore').textContent=0;
+ $('targetTime').textContent=20;
+ $('target').classList.remove('hidden');
+ moveTarget();
+ targetInterval=setInterval(()=>{
+  targetTime--;
+  $('targetTime').textContent=targetTime;
+  if(targetTime<=0){
+   clearInterval(targetInterval);
+   targetActive=false;
+   $('target').classList.add('hidden');
+   $('targetArena').querySelector('button').textContent='RESTART';
+   updateStats(targetScore);
+   speak('Training completed. Score: '+targetScore);
+  }
+ },1000);
+}
+
+function hitTarget(){
+ if(!targetActive)return;
+ targetScore++;
+ $('targetScore').textContent=targetScore;
+ moveTarget();
+}
+
+// GAME 2: REACTION TEST
+
+let reactionWait=false,reactionStarted=false,reactionTime=0,reactionDelay;
+
+function startReaction(){
+ clearTimeout(reactionDelay);
+ reactionWait=true;
+ reactionStarted=false;
+ $('reactionArea').style.background='#7c1828';
+ $('reactionText').textContent='WAIT FOR GREEN';
+ reactionDelay=setTimeout(()=>{
+  if(!reactionWait)return;
+  $('reactionArea').style.background='#087b48';
+  $('reactionText').textContent='CLICK NOW!';
+  reactionTime=performance.now();
+  reactionStarted=true;
+ },1500+Math.random()*3500);
+}
+
+$('reactionArea').addEventListener('click',()=>{
+ if(!reactionWait)return;
+ if(!reactionStarted){
+  clearTimeout(reactionDelay);
+  reactionWait=false;
+  $('reactionText').textContent='TOO EARLY!';
+  $('reactionArea').style.background='#7c1828';
+  return;
+ }
+ const result=Math.round(performance.now()-reactionTime);
+ $('reactionText').textContent=result+' MS';
+ $('reactionResult').textContent='Last reaction: '+result+' ms';
+ $('reactionArea').style.background='#020b14';
+ reactionWait=false;
+ reactionStarted=false;
+ updateStats(Math.max(0,Math.round(1000/result)));
+});
+
+// GAME 3: MEMORY
+
+let memorySecret='';
+
+function memoryGame(){
+ memorySecret=Array.from({length:5},()=>Math.floor(Math.random()*10)).join('');
+ $('memorySequence').textContent=memorySecret;
+ $('memoryResult').textContent='MEMORIZE THE CODE!';
+ $('memoryInput').value='';
+ setTimeout(()=>{
+  if($('memorySequence').textContent===memorySecret){
+   $('memorySequence').textContent='*****';
+  }
+ },2500);
+}
+
+function checkMemory(){
+ if(!memorySecret)return;
+ if($('memoryInput').value===memorySecret){
+  $('memoryResult').textContent='ACCESS GRANTED!';
+  updateStats(50);
+  speak('Excellent memory, sir.');
+ }else{
+  $('memoryResult').textContent='ACCESS DENIED. TRY AGAIN.';
+ }
+}
+
+// GAME 4: HACKER
+
+let hackSecret='';
+
+function newHack(){
+ hackSecret=String(Math.floor(1000+Math.random()*9000));
+ $('hackDisplay').textContent=hackSecret;
+ $('hackResult').textContent='MEMORIZE THE CODE';
+ $('hackInput').value='';
+ setTimeout(()=>{
+  if($('hackDisplay').textContent===hackSecret){
+   $('hackDisplay').textContent='????';
+  }
+ },2500);
+}
+
+function checkHack(){
+ if(!hackSecret)return;
+ if($('hackInput').value===hackSecret){
+  $('hackResult').textContent='SYSTEM HACKED ✓';
+  updateStats(75);
+  speak('Access granted.');
+ }else{
+  $('hackResult').textContent='ACCESS DENIED ✕';
+ }
+}
+
+// GAME 5: WEB SWING
+
+let swingValue=0,swingTimer=null,swingDirection=1;
+
+function startSwing(){
+ if(swingTimer)return;
+ swingValue=0;
+ swingDirection=1;
+ $('swingResult').textContent='RELEASE AT 80-95%!';
+ swingTimer=setInterval(()=>{
+  swingValue+=swingDirection*2;
+  if(swingValue>=100||swingValue<=0)swingDirection*=-1;
+  $('swingDisplay').textContent=swingValue+'%';
+  $('swingBar').style.width=swingValue+'%';
+ },35);
+}
+
+function stopSwing(){
+ if(!swingTimer)return;
+ clearInterval(swingTimer);
+ swingTimer=null;
+ const difference=Math.abs(swingValue-88);
+ const points=Math.max(0,100-difference*4);
+ $('swingResult').textContent=points>85?'PERFECT SWING!':points>50?'NICE SWING!':'MISSED THE BUILDING!';
+ updateStats(Math.round(points));
+}
+
+// GAME 6: QUIZ
+
+const quiz=[
+ {q:'What is Tony Stark\'s AI assistant?',a:['FRIDAY','JARVIS','EDITH'],c:1},
+ {q:'What is Peter Parker\'s home city?',a:['Chicago','New York','Los Angeles'],c:1},
+ {q:'Who carries Mjolnir?',a:['Thor','Hulk','Tony'],c:0},
+ {q:'What metal is associated with Captain America\'s shield?',a:['Titanium','Vibranium','Adamantium'],c:1},
+ {q:'What is Tony Stark\'s famous company?',a:['Wayne Enterprises','Oscorp','Stark Industries'],c:2},
+ {q:'Who is the ruler of Latveria?',a:['Doctor Doom','Loki','Ultron'],c:0}
+];
+
+let quizIndex=-1;
+
+function nextQuiz(){
+ quizIndex=(quizIndex+1)%quiz.length;
+ const q=quiz[quizIndex];
+ $('quizQuestion').textContent=q.q;
+ $('quizResult').textContent='';
+ $('quizAnswers').innerHTML='';
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');
+  b.textContent=answer;
+  b.onclick=()=>{
+   if(i===q.c){
+    $('quizResult').textContent='CORRECT! +25 POINTS';
+    updateStats(25);
+   }else{
+    $('quizResult').textContent='INCORRECT. TRY AGAIN NEXT TIME.';
+   }
+  };
+  $('quizAnswers').appendChild(b);
+ });
+}
+
+// ==========================================
+// STARK LAB
+// ==========================================
+
+// NOTES
+
+$('notes').value=localStorage.getItem('starkNotes')||'';
+
+function saveNotes(){
+ localStorage.setItem('starkNotes',$('notes').value);
+ $('noteStatus').textContent='NOTES SAVED SUCCESSFULLY';
+ notify('NOTES SAVED');
+}
+
+function clearNotes(){
+ if(!confirm('Delete all saved notes?'))return;
+ $('notes').value='';
+ localStorage.removeItem('starkNotes');
+ $('noteStatus').textContent='NOTES CLEARED';
+}
+
+// TASKS
+
+let tasks=JSON.parse(localStorage.getItem('starkTasks')||'[]');
+
+function renderTasks(){
+ $('taskList').innerHTML='';
+ tasks.forEach((task,index)=>{
+  const row=document.createElement('div');
+  row.className='task'+(task.done?' done':'');
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=task.done;
+  check.onchange=()=>{
+   tasks[index].done=check.checked;
+   saveTasks();
+  };
+  const span=document.createElement('span');
+  span.style.flex='1';
+  span.textContent=task.text;
+  const del=document.createElement('button');
+  del.textContent='X';
+  del.onclick=()=>{
+   tasks.splice(index,1);
+   saveTasks();
+  };
+  row.append(check,span,del);
+  $('taskList').appendChild(row);
+ });
+}
+
+function saveTasks(){
+ localStorage.setItem('starkTasks',JSON.stringify(tasks));
+ renderTasks();
+}
+
+function addTask(){
+ const value=$('taskInput').value.trim();
+ if(!value)return;
+ tasks.push({text:value,done:false});
+ $('taskInput').value='';
+ saveTasks();
+}
+
+$('taskInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')addTask();
+});
+renderTasks();
+
+// FOCUS TIMER
+
+let focusSeconds=1500,focusInterval=null;
+
+function renderFocus(){
+ const m=Math.floor(focusSeconds/60);
+ const s=focusSeconds%60;
+ $('focusDisplay').textContent=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function startFocus(){
+ if(focusInterval)return;
+ focusInterval=setInterval(()=>{
+  if(focusSeconds>0){
+   focusSeconds--;
+   renderFocus();
+  }else{
+   clearInterval(focusInterval);
+   focusInterval=null;
+   speak('Focus session completed. Well done, sir.');
+   notify('FOCUS SESSION COMPLETE');
+  }
+ },1000);
+}
+
+function pauseFocus(){
+ clearInterval(focusInterval);
+ focusInterval=null;
+}
+
+function resetFocus(){
+ pauseFocus();
+ focusSeconds=1500;
+ renderFocus();
+}
+renderFocus();
+
+// CALCULATOR
+
+function calculate(){
+ const expression=$('calcInput').value.trim();
+ if(!/^[0-9+\-*/().%\s]+$/.test(expression)){
+  $('calcResult').textContent='INVALID EXPRESSION';
+  return;
+ }
+ try{
+  const result=Function('"use strict";return ('+expression+')')();
+  if(!Number.isFinite(result))throw Error();
+  $('calcResult').textContent='RESULT: '+result;
+ }catch{
+  $('calcResult').textContent='INVALID CALCULATION';
+ }
+}
+
+// UNIT CONVERTER
+
+function convertUnit(){
+ const n=Number($('unitInput').value);
+ if($('unitInput').value===''||!Number.isFinite(n))return;
+ const type=$('unitType').value;
+ const conversions={
+  km:[n*.621371,'miles'],
+  mi:[n/ .621371,'kilometers'],
+  kg:[n*2.20462,'pounds'],
+  lb:[n/2.20462,'kilograms'],
+  c:[n*9/5+32,'°F'],
+  f:[(n-32)*5/9,'°C']
+ };
+ const result=conversions[type];
+ $('unitResult').textContent='RESULT: '+result[0].toFixed(2)+' '+result[1];
+}
+
+// ==========================================
+// AVENGERS NETWORK
+// ==========================================
+
+function heroCall(name){
+ const messages={
+  'Iron Man':'Iron Man standing by.',
+  'Spider-Man':'Hey Mr Stark! What is up?',
+  'Captain America':'Avengers, assemble!',
+  'Thor':'The God of Thunder is ready.',
+  'Hulk':'Hulk ready for action!',
+  'Doctor Strange':'The mystic arts are at your service.'
+ };
+ log('INCOMING CONNECTION: '+name);
+ speak(messages[name]||'Connection established.');
+}
+
+// ==========================================
+// SYSTEM SETTINGS
+// ==========================================
+
+function setTheme(theme){
+ document.body.classList.remove('doom');
+ const colors={
+  blue:['#19caff','#7beaff','#40ffad','#17415a'],
+  red:['#ff405c','#ff8795','#ffd166','#54202a'],
+  green:['#40ffad','#a4ffca','#e5ff78','#174d39'],
+  doom:['#a56bff','#d4a9ff','#e2c36d','#583d72']
+ };
+ const c=colors[theme];
+ document.documentElement.style.setProperty('--blue',c[0]);
+ document.documentElement.style.setProperty('--cyan',c[1]);
+ document.documentElement.style.setProperty('--green',c[2]);
+ document.documentElement.style.setProperty('--line',c[3]);
+ if(theme==='doom')document.body.classList.add('doom');
+ notify(theme.toUpperCase()+' THEME ACTIVATED');
+}
+
+function resetScores(){
+ if(!confirm('Reset all training statistics?'))return;
+ total=played=best=0;
+ localStorage.removeItem('starkTotal');
+ localStorage.removeItem('starkPlayed');
+ localStorage.removeItem('starkBest');
+ loadStats();
+}
+
+// ==========================================
+// SECRET DOCTOR DOOM PROTOCOL
+// ==========================================
+
+let logoClicks=0;
+
+$('logo').addEventListener('click',()=>{
+ logoClicks++;
+ if(logoClicks>=5){
+  logoClicks=0;
+  activateDoom();
+ }
+});
+
+let doomSequence='';
+
+document.addEventListener('keydown',e=>{
+ doomSequence+=e.key.toLowerCase();
+ doomSequence=doomSequence.slice(-4);
+ if(doomSequence==='doom')activateDoom();
+});
+
+function activateDoom(){
+ $('doomScreen').classList.add('show');
+ document.body.classList.add('doom');
+ log('WARNING: UNKNOWN PROTOCOL DETECTED','danger');
+ speak('You dare challenge Doctor Doom?');
+}
+
+function closeDoom(){
+ $('doomScreen').classList.remove('show');
+ document.body.classList.remove('doom');
+ notify('STARK SECURITY RESTORED');
+ speak('Welcome back, sir.');
+}
+
+function doomChallenge(){
+ $('doomMessage').textContent=
+ 'DOOM CHALLENGE: '+Math.floor(Math.random()*9000+1000)+
+ ' // YOUR NEXT TASK IS TO CRACK THE CODE IN THE TRAINING CENTER.';
+ $('doomScreen').classList.remove('show');
+ page('games');
+ newHack();
+ notify('DOOM CHALLENGE INITIATED');
+}
+
+// ==========================================
+// RANDOM SYSTEM TELEMETRY
+// ==========================================
+
+setInterval(()=>{
+ const cpu=Math.floor(15+Math.random()*35);
+ $('cpuText').textContent=cpu+'%';
+ $('cpuBar').style.width=cpu+'%';
+},3000);
+
+// INITIALIZATION
+
+log('STARK OS VERSION 8.5.1 READY.');
+log('ALL MODULES LOADED.');
+log('JARVIS IS WAITING FOR COMMAND.');
+speak; // Voice activates only when requested by the user.
+</script>
+
+</body>
+</html>
